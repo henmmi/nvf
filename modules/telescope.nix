@@ -1,4 +1,8 @@
-{
+let
+  # LSP jumps go where the server says, node_modules included. The global
+  # file_ignore_patterns would otherwise silently eat those results.
+  unfiltered.file_ignore_patterns = [];
+in {
   vim.telescope = {
     enable = true;
     setupOpts.defaults = {
@@ -13,6 +17,12 @@
         preview_cutoff = 120;
       };
       path_display = ["smart"];
+    };
+    setupOpts.pickers = {
+      lsp_definitions = unfiltered;
+      lsp_references = unfiltered;
+      lsp_implementations = unfiltered;
+      lsp_type_definitions = unfiltered;
     };
     mappings = {
       lspDefinitions = "gd";
