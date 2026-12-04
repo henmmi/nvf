@@ -1,8 +1,9 @@
 let
   # LSP jumps go where the server says, node_modules included. The global
   # file_ignore_patterns would otherwise silently eat those results.
-  unfiltered.file_ignore_patterns = [];
-in {
+  unfiltered.file_ignore_patterns = [ ];
+in
+{
   vim.telescope = {
     enable = true;
     setupOpts.defaults = {
@@ -10,15 +11,18 @@ in {
       layout_config = {
         horizontal = {
           prompt_position = "top";
-          preview_width = 0.65;
+          preview_width = 0.55;
         };
         width = 0.85;
         height = 0.85;
         preview_cutoff = 120;
       };
-      path_display = ["smart"];
+      # Paths stay relative to cwd. If one doesn't fit, cut the front so the
+      # filename survives.
+      path_display = [ "truncate" ];
     };
     setupOpts.pickers = {
+      find_files.path_display.filename_first.reverse_directories = false;
       lsp_definitions = unfiltered;
       lsp_references = unfiltered;
       lsp_implementations = unfiltered;
