@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [
     ./rust.nix
@@ -60,13 +60,23 @@
         # Ruff code actions (<leader>ca): per-violation fixes, noqa comments,
         # source.fixAll and source.organizeImports.
         # https://docs.astral.sh/ruff/editors/settings/
-        "ruff".init_options.settings = {
-          fixAll = true;
-          organizeImports = true;
-          codeAction = {
-            fixViolation.enable = true;
-            disableRuleComment.enable = true;
+        "ruff" = {
+          init_options.settings = {
+            fixAll = true;
+            organizeImports = true;
+            codeAction = {
+              fixViolation.enable = true;
+              disableRuleComment.enable = true;
+            };
           };
+          # ty owns hover. Ruff's hover only documents noqa rule codes, and two
+          # hover providers means `K` shows a stacked mess.
+          # https://docs.astral.sh/ruff/editors/setup/#neovim
+          on_attach = lib.generators.mkLuaInline ''
+            function(client)
+              client.server_capabilities.hoverProvider = false
+            end
+          '';
         };
       };
     };
@@ -107,12 +117,16 @@
         treesitter.enable = true;
       };
 
-      # Enable Python LSP
+      # Python: ty for types and navigation, Ruff for linting, code actions
+      # and formatting.
       python = {
         enable = true;
         lsp = {
           enable = true;
-          servers = [ "ruff" ];
+          servers = [
+            "ty"
+            "ruff"
+          ];
         };
         format = {
           enable = true;
