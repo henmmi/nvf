@@ -114,6 +114,10 @@
           enable = true;
           servers = [ "ruff" ];
         };
+        format = {
+          enable = true;
+          type = [ "ruff" ];
+        };
         treesitter.enable = true;
       };
 
