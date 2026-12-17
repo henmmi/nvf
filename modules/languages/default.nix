@@ -24,8 +24,21 @@
       nvim-docs-view.enable = true;
       trouble.enable = true;
       mappings.codeAction = "<leader>ca";
-      # Show function signature when you type.
-      lspSignature.enable = true;
+      # Show the current parameter as virtual text while typing a call. The
+      # float is off by default because ty dumps every overload into it and
+      # buries the buffer. <M-k> toggles the float, <M-n> cycles overloads.
+      lspSignature = {
+        enable = true;
+        setupOpts = {
+          floating_window = false;
+          toggle_key = "<M-k>";
+          toggle_key_flip_floatwin_setting = true;
+          select_signature_key = "<M-n>";
+          doc_lines = 0;
+          max_height = 6;
+          hint_enable = true;
+        };
+      };
 
       presets.tailwindcss-language-server.enable = true;
 
@@ -128,10 +141,8 @@
             "ruff"
           ];
         };
-        format = {
-          enable = true;
-          type = [ "ruff" ];
-        };
+        # Formatters live in modules/formatter.nix (organize imports + format).
+        format.enable = false;
         treesitter.enable = true;
       };
 
