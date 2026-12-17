@@ -56,6 +56,18 @@
         "oxfmt" = {
           enable = true;
         };
+
+        # Ruff code actions (<leader>ca): per-violation fixes, noqa comments,
+        # source.fixAll and source.organizeImports.
+        # https://docs.astral.sh/ruff/editors/settings/
+        "ruff".init_options.settings = {
+          fixAll = true;
+          organizeImports = true;
+          codeAction = {
+            fixViolation.enable = true;
+            disableRuleComment.enable = true;
+          };
+        };
       };
     };
 
@@ -100,7 +112,7 @@
         enable = true;
         lsp = {
           enable = true;
-          servers = [ "pyright" ];
+          servers = [ "ruff" ];
         };
         treesitter.enable = true;
       };
