@@ -7,6 +7,8 @@ in
   vim.telescope = {
     enable = true;
     setupOpts.defaults = {
+      # Telescope only offsets path highlights for the icon when it is coloured.
+      color_devicons = true;
       layout_strategy = "horizontal";
       layout_config = {
         horizontal = {
